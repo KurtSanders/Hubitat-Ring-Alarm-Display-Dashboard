@@ -15,8 +15,8 @@ flowchart TD
     D -->|Plain Text| E[variable attribute<br/>Armed Home / Armed Away / Disarmed]
     D -->|Inline HTML/CSS| F[displayStatus attribute]
 
-    F -->|Armed Home / Armed Away| G[Red Tile #c62828]
-    F -->|Disarmed| H[Green Tile #2e7d32]
+    F -->|Armed Home / Armed Away| G[Red Tile rgb(255,0,0)]
+    F -->|Disarmed| H[Green Tile rgb(0,150,0)]
     F -->|Other / Unknown| I[Amber Tile #d97706]
 
     G --> J[Hubitat Dashboard<br/>Attribute Tile]
@@ -39,9 +39,9 @@ flowchart TD
 
 | Input / `variable` Value (case-insensitive) | Displayed Text | CSS Class | Background Color | Text Color |
 | --- | --- | --- | --- | --- |
-| `alarm_home` / `Armed Home` | `Armed Home` | `alarm-armed` | Red (`#c62828`) | White (`#ffffff`) |
-| `alarm_away` / `Armed Away` | `Armed Away` | `alarm-armed` | Red (`#c62828`) | White (`#ffffff`) |
-| `disarmed` / `Disarmed` | `Disarmed` | `alarm-disarmed` | Green (`#2e7d32`) | White (`#ffffff`) |
+| `alarm_home` / `Armed Home` | `Armed Home` | `alarm-armed` | Red (`rgb(255,0,0)`) | White (`#ffffff`) |
+| `alarm_away` / `Armed Away` | `Armed Away` | `alarm-armed` | Red (`rgb(255,0,0)`) | White (`#ffffff`) |
+| `disarmed` / `Disarmed` | `Disarmed` | `alarm-disarmed` | Green (`rgb(0,150,0)`) | White (`#ffffff`) |
 | Any other value | Title-cased text | `alarm-unknown` | Amber (`#d97706`) | White (`#ffffff`) |
 
 ## Installation via Hubitat Package Manager (HPM)

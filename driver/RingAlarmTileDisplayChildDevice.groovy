@@ -70,18 +70,18 @@ def setVariable(String value) {
         case "armed home":
             displayText = "Armed Home"
             cssClass = "alarm-armed"
-            bgColor = "#c62828"
+            bgColor = "rgb(255,0,0)"
             break
         case "alarm_away":
         case "armed away":
             displayText = "Armed Away"
             cssClass = "alarm-armed"
-            bgColor = "#c62828"
+            bgColor = "rgb(255,0,0)"
             break
         case "disarmed":
             displayText = "Disarmed"
             cssClass = "alarm-disarmed"
-            bgColor = "#2e7d32"
+            bgColor = "rgb(0,150,0)"
             break
         default:
             displayText = cleanVal ? cleanVal.replace('_', ' ').split(/\s+/).collect { it.toLowerCase().capitalize() }.join(' ') : ""
