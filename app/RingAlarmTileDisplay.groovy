@@ -56,12 +56,29 @@ def mainPage() {
             }
         }
         section("Optional: Update an External Ring Alarm State Device") {
-            paragraph "Optionally select a Hubitat device (such as Ring Location) to update whenever an Alexa virtual switch triggers a state change."
+            paragraph "Optionally select a Hubitat device (such as Ring - Alarm State) to update whenever an Alexa virtual switch triggers a state change. This only controls what is sent to the target device; your Dashboard display tile always shows friendly title-case text."
             input name: "targetDevice", type: "capability.*", title: "Target Device (Optional)", required: false, submitOnChange: true
             if (targetDevice) {
                 def cmdOptions = targetDevice.supportedCommands.collect { it.name }.unique().sort()
-                input name: "targetCommand", type: "enum", title: "Command to Update Target Device", options: cmdOptions, required: true
-                input name: "targetValueFormat", type: "enum", title: "Value Format for Target Device", options: ["raw": "armed_home / armed_away / disarmed", "friendly": "Armed Home / Armed Away / Disarmed"], defaultValue: "raw", required: true
+                String defaultCmd = cmdOptions.contains("setLocationMode") ? "setLocationMode" : (cmdOptions ? cmdOptions[0] : null)
+                input name: "targetCommand", type: "enum", title: "Command to Update Target Device", options: cmdOptions, defaultValue: defaultCmd, required: true, submitOnChange: true
+                paragraph "Select <b>armed_home / armed_away / disarmed</b> for Hubitat's Ring Location device (setLocationMode). Only choose <b>Armed Home / Armed Away / Disarmed</b> for other devices (such as a Hub Variable connector) that expect friendly text."
+                input name: "targetValueFormat", type: "enum", title: "Value Format Sent to Target Device", options: ["raw": "armed_home / armed_away / disarmed", "friendly": "Armed Home / Armed Away / Disarmed"], defaultValue: "raw", required: true, submitOnChange: true
+
+                String activeCmd = targetCommand ?: defaultCmd
+                String activeFmt = targetValueFormat ?: "raw"
+                def cmdObj = targetDevice.supportedCommands.find { it.name == activeCmd }
+                def currentLocMode = targetDevice.hasAttribute("locationMode") ? targetDevice.currentValue("locationMode")?.toString() : null
+                boolean expectsRawMode = (activeCmd == "setLocationMode") || (currentLocMode in ["armed_home", "armed_away", "disarmed"])
+
+                if (cmdObj && cmdObj.arguments?.size() == 0) {
+                    paragraph "<span style='color:#c62828;font-weight:600;'>Warning: '${activeCmd}' on ${targetDevice.displayName} takes no arguments and cannot receive a state value. Choose a command like setLocationMode.</span>"
+                } else if (expectsRawMode && activeFmt == "friendly") {
+                    paragraph "<span style='color:#d97706;font-weight:600;'>Warning: ${targetDevice.displayName} appears to use Ring Location modes (armed_home / armed_away / disarmed). Sending friendly text may be ignored or rejected.</span>"
+                } else if (activeCmd) {
+                    String sampleVal = (activeFmt == "friendly") ? '"Armed Home" / "Armed Away" / "Disarmed"' : '"armed_home" / "armed_away" / "disarmed"'
+                    paragraph "<span style='color:#2e7d32;'>Validated: will call ${targetDevice.displayName}.${activeCmd}(${sampleVal}).</span>"
+                }
             }
         }
         section("Logging") {
