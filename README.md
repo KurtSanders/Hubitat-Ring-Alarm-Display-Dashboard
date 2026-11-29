@@ -44,6 +44,16 @@ flowchart TD
 | `disarmed` / `Disarmed` | `Disarmed` | `alarm-disarmed` | Green (`rgb(0,150,0)`) | White (`#ffffff`) |
 | Any other value | Title-cased text | `alarm-unknown` | Amber (`#d97706`) | White (`#ffffff`) |
 
+## Setup Steps Overview
+
+```mermaid
+flowchart LR
+    S1[1. Install via HPM<br/>App & Child Driver] --> S2[2. Add User App<br/>Pick Ring Location &<br/>Create 3 Virtual Switches]
+    S2 --> S3[3. Amazon Echo Skill<br/>Share 3 Virtual Switches<br/>to Alexa]
+    S3 --> S4[4. Alexa iOS App<br/>Create 3 Routines:<br/>Armed Stay, Away, Disarmed]
+    S4 --> S5[5. Hubitat Dashboard<br/>Add Attribute Tile displayStatus<br/>+ Optional Full-Tile CSS]
+```
+
 ## Installation via Hubitat Package Manager (HPM)
 
 1. In Hubitat, open **Apps** → **Hubitat Package Manager** → **Install** → **From a URL**.
@@ -62,3 +72,22 @@ flowchart TD
 5. *(Optional)* Under **Update an External Ring Alarm State Device**, select a target device, command, and value format (`armed_home / armed_away / disarmed` or friendly text).
 6. Click **Done** to create the child devices.
 7. On your Hubitat Dashboard, add a tile for the display child device, choose the **Attribute** template, and select **`displayStatus`**.
+
+## Alexa Routines Setup (3 Modes)
+
+1. Confirm both the **Ring** and **Hubitat** skills are enabled in the Alexa app, and share the 3 virtual switches (`Ring Armed Stay/Home`, `Ring Armed Away`, `Ring Disarmed`) to Alexa via Hubitat's **Amazon Echo Skill** app.
+2. In the **Alexa** app, tap **More** → **Routines** → **+** (top right).
+3. Name the routine (for example, `Ring Armed Stay`).
+4. Tap **When this happens** → **Smart Home** → select your **Ring** security panel (not **Alarms**) → choose **Armed Stay** (Alexa's label for `armed_home`).
+5. Tap **Add action** → **Smart Home** → select **`Ring Armed Stay/Home`** → set it to **On**, then **Save**.
+6. Repeat steps 2–5 for **Armed Away** (turning on `Ring Armed Away`) and **Disarmed** (turning on `Ring Disarmed`).
+
+## Optional: Full-Tile Hubitat Dashboard Custom CSS
+
+By default, `displayStatus` colors the inner content box while the outer tile uses your Dashboard's **Attribute** template background. To color the **entire** outer tile (including behind the tile title and `⋮` menu), open Hubitat Dashboard **Options → Advanced → CSS** and add the following, replacing `164` with your tile ID:
+
+```css
+#tile-164:has(.alarm-armed) { background-color: rgb(255,0,0) !important; }
+#tile-164:has(.alarm-disarmed) { background-color: rgb(0,150,0) !important; }
+#tile-164:has(.alarm-unknown) { background-color: #d97706 !important; }
+```
