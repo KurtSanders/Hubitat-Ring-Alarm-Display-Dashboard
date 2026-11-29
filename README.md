@@ -1,16 +1,18 @@
 # Ring Alarm Display Dashboard
 
-A Hubitat Elevation parent app and child device driver for displaying alarm status (such as Ring Alarm via Alexa/Rule Machine or Hubitat Safety Monitor) on a Hubitat Dashboard tile with automatic color coding.
+A Hubitat Elevation parent app and child device driver for displaying alarm status (such as Ring Alarm via Alexa virtual switches, an existing Hubitat device, or Rule Machine) on a Hubitat Dashboard tile with automatic color coding.
 
 ## Architecture & Flow
 
 ```mermaid
 flowchart TD
-    A[Ring Alarm / HSM / Source Device] -->|Attribute Change| B[Ring Alarm Display Dashboard<br/>Parent App]
-    C[Rule Machine / Manual Command] -->|setVariable value| D[Alarm Status Display Child<br/>Child Device]
-    B -->|sourceEventHandler| D
+    V[Alexa Virtual Switches<br/>Armed Home / Armed Away / Disarmed] -->|Switch ON| B[Ring Alarm Display Dashboard<br/>Parent App]
+    A[Existing Device Attribute] -->|Attribute Change| B
+    B -->|Friendly Title Case| D[Alarm Status Display Child<br/>Child Device]
+    B -->|Optional Command<br/>alarm_home / alarm_away / disarmed| T[External Ring Alarm State Device]
+    C[Rule Machine / Manual Command] -->|setVariable value| D
 
-    D -->|Plain Text| E[variable attribute<br/>e.g. Armed Home, Disarmed]
+    D -->|Plain Text| E[variable attribute<br/>Armed Home / Armed Away / Disarmed]
     D -->|Inline HTML/CSS| F[displayStatus attribute]
 
     F -->|Armed Home / Armed Away| G[Red Tile #c62828]
@@ -25,19 +27,22 @@ flowchart TD
 ## Features
 
 - **Dual Attributes on Child Device (`Alarm Status Display Child`):**
-  - `variable`: Plain-text alarm state (`Disarmed`, `Armed Home`, `Armed Away`, or any custom string).
-  - `displayStatus`: Self-contained HTML `<div>` with inline CSS colors and CSS class (`alarm-armed`, `alarm-disarmed`, `alarm-unknown`) so Hubitat Dashboard **Attribute** tiles color themselves without requiring Custom CSS.
-- **Two Ways to Update:**
-  - **Automatic Mirroring:** Select an existing Hubitat **Source Device** and **Source Attribute** in the parent app to mirror changes automatically.
-  - **Rule Machine / Direct Command:** Call `setVariable("Armed Home")` (or any status string) directly on the child device.
+  - `variable`: Friendly title-case alarm state (`Armed Home`, `Armed Away`, `Disarmed`, or title-cased custom text).
+  - `displayStatus`: Self-contained HTML `<div>` with inline CSS colors and CSS classes (`alarm-armed`, `alarm-disarmed`, `alarm-unknown`) so Hubitat Dashboard **Attribute** tiles color themselves without requiring Custom CSS.
+- **Automatic State Normalization:** Converts raw states such as `alarm_home`, `alarm_away`, and `disarmed` into `Armed Home`, `Armed Away`, and `Disarmed`.
+- **Three Ways to Update:**
+  - **Alexa Virtual Switches:** Monitor **Armed Home**, **Armed Away**, and optional **Disarmed** virtual switches. Keep **1s auto-off** enabled when using all 3 switches (the app only listens for `on` events), or disable auto-off and leave **Disarmed Switch** blank for 2-switch mode.
+  - **External Device Sync:** Optionally send the updated state (`alarm_home` / `alarm_away` / `disarmed` or friendly text) to a separate Hubitat device (such as a Ring Alarm State device) using any supported command.
+  - **Existing Device Attribute or Rule Machine:** Mirror a single **Source Device** attribute automatically, or call `setVariable()` directly on the child device.
 
 ## Default Tile Colors
 
-| `variable` Value (case-insensitive) | CSS Class | Background Color | Text Color |
-| --- | --- | --- | --- |
-| `Armed Home` / `Armed Away` | `alarm-armed` | Red (`#c62828`) | White (`#ffffff`) |
-| `Disarmed` | `alarm-disarmed` | Green (`#2e7d32`) | White (`#ffffff`) |
-| Any other value | `alarm-unknown` | Amber (`#d97706`) | White (`#ffffff`) |
+| Input / `variable` Value (case-insensitive) | Displayed Text | CSS Class | Background Color | Text Color |
+| --- | --- | --- | --- | --- |
+| `alarm_home` / `Armed Home` | `Armed Home` | `alarm-armed` | Red (`#c62828`) | White (`#ffffff`) |
+| `alarm_away` / `Armed Away` | `Armed Away` | `alarm-armed` | Red (`#c62828`) | White (`#ffffff`) |
+| `disarmed` / `Disarmed` | `Disarmed` | `alarm-disarmed` | Green (`#2e7d32`) | White (`#ffffff`) |
+| Any other value | Title-cased text | `alarm-unknown` | Amber (`#d97706`) | White (`#ffffff`) |
 
 ## Installation via Hubitat Package Manager (HPM)
 
@@ -52,6 +57,8 @@ flowchart TD
 
 1. Open **Apps** → **Add User App** → **Ring Alarm Display Dashboard**.
 2. Set your **Child Device Name** (default: `Ring Status Display`).
-3. *(Optional)* Select a **Source Device** and **Source Attribute** if you want the child device to mirror an existing device automatically; otherwise, leave it blank and update it via Rule Machine's `setVariable()` command.
-4. Click **Done** to create the child device.
-5. On your Hubitat Dashboard, add a tile for the child device, choose the **Attribute** template, and select **`displayStatus`**.
+3. *(Optional)* Under **Sync From Alexa Virtual Switches**, select your **Armed Home**, **Armed Away**, and **Disarmed** virtual switches (keep 1s auto-off enabled when using all 3 switches).
+4. *(Optional)* Under **Update an External Ring Alarm State Device**, select your **Target Device**, the command to update it, and the value format (`alarm_home / alarm_away / disarmed` or friendly text).
+5. *(Optional)* If you aren't using Alexa switches, select a **Source Device** and **Source Attribute** to mirror, or leave both blank and update via Rule Machine's `setVariable()` command.
+6. Click **Done** to create the child device.
+7. On your Hubitat Dashboard, add a tile for the child device, choose the **Attribute** template, and select **`displayStatus`**.

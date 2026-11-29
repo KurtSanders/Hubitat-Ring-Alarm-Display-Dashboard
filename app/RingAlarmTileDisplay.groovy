@@ -34,11 +34,26 @@ def mainPage() {
             input name: "childDeviceName", type: "text", title: "Child Device Name", defaultValue: "Ring Status Display", required: true
         }
         section("Optional: Sync From an Existing Device Attribute") {
-            paragraph "Optionally select an existing device and attribute to automatically mirror into the child device whenever it changes. Leave blank if you update the child device directly via Rule Machine's setVariable() command."
+            paragraph "Optionally select an existing device and attribute to automatically mirror into the child device whenever it changes. Leave blank if you use Alexa virtual switches below or Rule Machine's setVariable() command."
             input name: "sourceDevice", type: "capability.*", title: "Source Device (Optional)", required: false, submitOnChange: true
             if (sourceDevice) {
                 def attrOptions = sourceDevice.supportedAttributes.collect { it.name }.unique().sort()
                 input name: "sourceAttribute", type: "enum", title: "Source Attribute to Mirror", options: attrOptions, required: true
+            }
+        }
+        section("Optional: Sync From Alexa Virtual Switches") {
+            paragraph "Select the virtual switches controlled by Alexa Routines. If your switches auto-off after 1s, also select a Disarmed Switch (only ON events are used). If you disable auto-off on the switches, leave Disarmed Switch blank and the app sets Disarmed when both Home and Away switches are OFF."
+            input name: "armedHomeSwitch", type: "capability.switch", title: "Armed Home Switch", required: false
+            input name: "armedAwaySwitch", type: "capability.switch", title: "Armed Away Switch", required: false
+            input name: "disarmedSwitch", type: "capability.switch", title: "Disarmed Switch (Optional, for 1s auto-off switches)", required: false
+        }
+        section("Optional: Update an External Ring Alarm State Device") {
+            paragraph "Optionally select a separate Hubitat device (such as Ring Alarm State) to update whenever an Alexa virtual switch triggers a state change."
+            input name: "targetDevice", type: "capability.*", title: "Target Device (Optional)", required: false, submitOnChange: true
+            if (targetDevice) {
+                def cmdOptions = targetDevice.supportedCommands.collect { it.name }.unique().sort()
+                input name: "targetCommand", type: "enum", title: "Command to Update Target Device", options: cmdOptions, required: true
+                input name: "targetValueFormat", type: "enum", title: "Value Format for Target Device", options: ["raw": "alarm_home / alarm_away / disarmed", "friendly": "Armed Home / Armed Away / Disarmed"], defaultValue: "raw", required: true
             }
         }
         section("Logging") {
@@ -75,6 +90,23 @@ def initialize() {
             child?.setVariable(currentVal.toString())
         }
     }
+    if (armedHomeSwitch) {
+        subscribe(armedHomeSwitch, "switch.on", armedHomeOnHandler)
+        if (!disarmedSwitch) {
+            subscribe(armedHomeSwitch, "switch.off", switchOffHandler)
+        }
+    }
+    if (armedAwaySwitch) {
+        subscribe(armedAwaySwitch, "switch.on", armedAwayOnHandler)
+        if (!disarmedSwitch) {
+            subscribe(armedAwaySwitch, "switch.off", switchOffHandler)
+        }
+    }
+    if (disarmedSwitch) {
+        subscribe(disarmedSwitch, "switch.on", disarmedOnHandler)
+    } else if (armedHomeSwitch || armedAwaySwitch) {
+        syncPersistentSwitches()
+    }
 }
 
 private def createOrUpdateChildDevice() {
@@ -98,6 +130,49 @@ def sourceEventHandler(evt) {
     logDebug("Source event received: ${evt.name} = ${evt.value}")
     def child = getChildDevice("alarm-status-display-${app.id}")
     child?.setVariable(evt.value?.toString())
+}
+
+def armedHomeOnHandler(evt) {
+    logDebug("Armed Home switch turned ON")
+    updateAlarmState("alarm_home", "Armed Home")
+}
+
+def armedAwayOnHandler(evt) {
+    logDebug("Armed Away switch turned ON")
+    updateAlarmState("alarm_away", "Armed Away")
+}
+
+def disarmedOnHandler(evt) {
+    logDebug("Disarmed switch turned ON")
+    updateAlarmState("disarmed", "Disarmed")
+}
+
+def switchOffHandler(evt) {
+    logDebug("Switch turned OFF: ${evt.displayName}")
+    syncPersistentSwitches()
+}
+
+private void syncPersistentSwitches() {
+    boolean homeOn = armedHomeSwitch?.currentValue("switch") == "on"
+    boolean awayOn = armedAwaySwitch?.currentValue("switch") == "on"
+    if (homeOn) {
+        updateAlarmState("alarm_home", "Armed Home")
+    } else if (awayOn) {
+        updateAlarmState("alarm_away", "Armed Away")
+    } else {
+        updateAlarmState("disarmed", "Disarmed")
+    }
+}
+
+private void updateAlarmState(String rawState, String friendlyState) {
+    def child = getChildDevice("alarm-status-display-${app.id}")
+    child?.setVariable(friendlyState)
+
+    if (targetDevice && targetCommand) {
+        String valueToSend = (targetValueFormat == "friendly") ? friendlyState : rawState
+        logDebug("Calling ${targetDevice.displayName}.${targetCommand}('${valueToSend}')")
+        targetDevice."${targetCommand}"(valueToSend)
+    }
 }
 
 def logsOff() {
