@@ -1,0 +1,28 @@
+{
+  "packageName": "Alarm Status Display Manager",
+  "author": "Kurt Sanders",
+  "version": "1.0.0",
+  "minimumHEVersion": "2.3.0",
+  "dateReleased": "2026-11-29",
+  "documentationLink": "https://github.com/kurtsanders/Hubitat-Alarm-Status-Display-Manager",
+  "releaseNotes": "Initial release with Alarm Status Display Manager parent app and Alarm Status Display Child driver.",
+  "apps": [
+    {
+      "id": "a841573a-1880-41e0-aef3-51d28bb9e444",
+      "name": "Alarm Status Display Manager",
+      "namespace": "kurtsanders",
+      "location": "https://raw.githubusercontent.com/kurtsanders/Hubitat-Alarm-Status-Display-Manager/main/app/RingAlarmTileDisplay.groovy",
+      "required": true,
+      "oauth": false
+    }
+  ],
+  "drivers": [
+    {
+      "id": "a2a2c49a-a617-44aa-a7c7-735a9e8fecca",
+      "name": "Alarm Status Display Child",
+      "namespace": "kurtsanders",
+      "location": "https://raw.githubusercontent.com/kurtsanders/Hubitat-Alarm-Status-Display-Manager/main/driver/RingAlarmTileDisplayChildDevice.groovy",
+      "required": true
+    }
+  ]
+}
