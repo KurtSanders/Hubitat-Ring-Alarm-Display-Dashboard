@@ -60,29 +60,39 @@ def setVariable(String value) {
     String cleanVal = value?.trim() ?: ""
     logDebug("setVariable('${cleanVal}')")
 
-    sendEvent(name: "variable", value: cleanVal, descriptionText: "${device.displayName} variable is ${cleanVal}")
-
+    String displayText
     String cssClass
     String bgColor
     String textColor = "#ffffff"
 
     switch (cleanVal.toLowerCase()) {
+        case "alarm_home":
         case "armed home":
+            displayText = "Armed Home"
+            cssClass = "alarm-armed"
+            bgColor = "#c62828"
+            break
+        case "alarm_away":
         case "armed away":
+            displayText = "Armed Away"
             cssClass = "alarm-armed"
             bgColor = "#c62828"
             break
         case "disarmed":
+            displayText = "Disarmed"
             cssClass = "alarm-disarmed"
             bgColor = "#2e7d32"
             break
         default:
+            displayText = cleanVal ? cleanVal.replace('_', ' ').split(/\s+/).collect { it.toLowerCase().capitalize() }.join(' ') : ""
             cssClass = "alarm-unknown"
             bgColor = "#d97706"
             break
     }
 
-    String htmlVal = "<div class=\"${cssClass}\" style=\"background-color:${bgColor};color:${textColor};width:100%;height:100%;display:flex;align-items:center;justify-content:center;border-radius:8px;padding:8px;box-sizing:border-box;font-weight:600;text-align:center;\">${cleanVal}</div>"
+    sendEvent(name: "variable", value: displayText, descriptionText: "${device.displayName} variable is ${displayText}")
+
+    String htmlVal = "<div class=\"${cssClass}\" style=\"background-color:${bgColor};color:${textColor};width:100%;height:100%;display:flex;align-items:center;justify-content:center;border-radius:8px;padding:8px;box-sizing:border-box;font-weight:600;text-align:center;\">${displayText}</div>"
 
     sendEvent(name: "displayStatus", value: htmlVal, descriptionText: "${device.displayName} displayStatus updated")
 }
