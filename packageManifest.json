@@ -1,15 +1,15 @@
 {
-  "packageName": "Alarm Status Display Manager",
+  "packageName": "Ring Alarm Display Dashboard",
   "author": "Kurt Sanders",
   "version": "1.0.0",
   "minimumHEVersion": "2.3.0",
   "dateReleased": "2026-11-29",
   "documentationLink": "https://github.com/KurtSanders/Hubitat-Ring-Alarm-Display-Dashboard",
-  "releaseNotes": "Initial release with Alarm Status Display Manager parent app and Alarm Status Display Child driver.",
+  "releaseNotes": "Initial release with Ring Alarm Display Dashboard parent app and Alarm Status Display Child driver.",
   "apps": [
     {
       "id": "a841573a-1880-41e0-aef3-51d28bb9e444",
-      "name": "Alarm Status Display Manager",
+      "name": "Ring Alarm Display Dashboard",
       "namespace": "kurtsanders",
       "location": "https://raw.githubusercontent.com/KurtSanders/Hubitat-Ring-Alarm-Display-Dashboard/main/app/RingAlarmTileDisplay.groovy",
       "required": true,

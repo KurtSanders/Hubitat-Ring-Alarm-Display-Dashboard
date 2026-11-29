@@ -1,5 +1,5 @@
 /**
- *  Alarm Status Display Manager (Parent App)
+ *  Ring Alarm Display Dashboard (Parent App)
  *
  *  Copyright 2026 Kurt Sanders / SanderSoft
  *
@@ -14,7 +14,7 @@
  */
 
 definition(
-    name: "Alarm Status Display Manager",
+    name: "Ring Alarm Display Dashboard",
     namespace: "kurtsanders",
     author: "Kurt Sanders",
     description: "Creates and manages a child status display device with both plain-text variable and HTML-formatted dashboard attributes.",
@@ -29,7 +29,7 @@ preferences {
 }
 
 def mainPage() {
-    dynamicPage(name: "mainPage", title: "Alarm Status Display Manager", install: true, uninstall: true) {
+    dynamicPage(name: "mainPage", title: "Ring Alarm Display Dashboard", install: true, uninstall: true) {
         section("Child Device Configuration") {
             input name: "childDeviceName", type: "text", title: "Child Device Name", defaultValue: "Ring Status Display", required: true
         }

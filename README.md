@@ -1,4 +1,4 @@
-# Alarm Status Display Manager
+# Ring Alarm Display Dashboard
 
 A Hubitat Elevation parent app and child device driver for displaying alarm status (such as Ring Alarm via Alexa/Rule Machine or Hubitat Safety Monitor) on a Hubitat Dashboard tile with automatic color coding.
 
@@ -6,7 +6,7 @@ A Hubitat Elevation parent app and child device driver for displaying alarm stat
 
 ```mermaid
 flowchart TD
-    A[Ring Alarm / HSM / Source Device] -->|Attribute Change| B[Alarm Status Display Manager<br/>Parent App]
+    A[Ring Alarm / HSM / Source Device] -->|Attribute Change| B[Ring Alarm Display Dashboard<br/>Parent App]
     C[Rule Machine / Manual Command] -->|setVariable value| D[Alarm Status Display Child<br/>Child Device]
     B -->|sourceEventHandler| D
 
@@ -46,11 +46,11 @@ flowchart TD
    ```text
    https://raw.githubusercontent.com/KurtSanders/Hubitat-Ring-Alarm-Display-Dashboard/refs/heads/main/packageManifest.json
    ```
-3. Complete the HPM installation to install both the **Alarm Status Display Manager** app and **Alarm Status Display Child** driver.
+3. Complete the HPM installation to install both the **Ring Alarm Display Dashboard** app and **Alarm Status Display Child** driver.
 
 ## Setup
 
-1. Open **Apps** → **Add User App** → **Alarm Status Display Manager**.
+1. Open **Apps** → **Add User App** → **Ring Alarm Display Dashboard**.
 2. Set your **Child Device Name** (default: `Ring Status Display`).
 3. *(Optional)* Select a **Source Device** and **Source Attribute** if you want the child device to mirror an existing device automatically; otherwise, leave it blank and update it via Rule Machine's `setVariable()` command.
 4. Click **Done** to create the child device.
