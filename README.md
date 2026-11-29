@@ -44,7 +44,7 @@ flowchart TD
 1. In Hubitat, open **Apps** → **Hubitat Package Manager** → **Install** → **From a URL**.
 2. Paste the `packageManifest.json` raw URL:
    ```text
-   [https://raw.githubusercontent.com/kurtsanders/Hubitat-Alarm-Status-Display-Manager/main/packageManifest.json](https://raw.githubusercontent.com/kurtsanders/Hubitat-Alarm-Status-Display-Manager/main/packageManifest.json)
+   https://raw.githubusercontent.com/KurtSanders/Hubitat-Ring-Alarm-Display-Dashboard/refs/heads/main/packageManifest.json
    ```
 3. Complete the HPM installation to install both the **Alarm Status Display Manager** app and **Alarm Status Display Child** driver.
 
