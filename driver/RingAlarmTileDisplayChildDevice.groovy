@@ -66,12 +66,15 @@ def setVariable(String value) {
     String textColor = "#ffffff"
 
     switch (cleanVal.toLowerCase()) {
+        case "armed_home":
         case "alarm_home":
         case "armed home":
+        case "armed stay":
             displayText = "Armed Home"
             cssClass = "alarm-armed"
             bgColor = "rgb(255,0,0)"
             break
+        case "armed_away":
         case "alarm_away":
         case "armed away":
             displayText = "Armed Away"
