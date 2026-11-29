@@ -6,20 +6,23 @@ A Hubitat Elevation parent app and child device driver for displaying alarm stat
 
 ```mermaid
 flowchart TD
-    V[Alexa Virtual Switches<br/>Armed Stay/Home, Armed Away, Disarmed] -->|Switch ON| B[Alexa Ring Location & Dashboard Sync<br/>Parent App]
-    A[Ring Location Device<br/>locationMode] -->|Attribute Change| B
-    B -->|Friendly Title Case| D[Alarm Status Display Child<br/>Child Device]
-    B -->|Optional Command<br/>armed_home / armed_away / disarmed| T[External Ring Location / State Device]
-    C[Rule Machine / Manual Command] -->|setVariable value| D
+    R["Ring Alarm<br/>Base Station"] -->|"Real-Time<br/>Ring Skill"| AL["Alexa App<br/>3 Alarm Modes"]
+    AL -->|"Armed Stay / Away / Disarmed"| AR["3 User Alexa<br/>Routines"]
+    AR -->|"Amazon Echo Skill"| V["3 Hubitat Virtual Switches<br/>1s Auto-Off"]
+    V -->|"Switch ON"| B["Parent App<br/>Alexa Ring Location & Dashboard Sync"]
+    A["Ring Location Device<br/>locationMode"] -->|"Attribute Change"| B
+    B -->|"Optional Command<br/>armed_home / armed_away / disarmed"| T["Target Device<br/>Ring - Alarm State"]
+    B -->|"Title-Case Text"| D["Child Device<br/>Alarm Status Display Child"]
+    C["Rule Machine<br/>Manual Command"] -->|"setVariable"| D
 
-    D -->|Plain Text| E[variable attribute<br/>Armed Home / Armed Away / Disarmed]
-    D -->|Inline HTML/CSS| F[displayStatus attribute]
+    D -->|"Plain Text"| E["variable<br/>Armed Home / Away / Disarmed"]
+    D -->|"Inline HTML/CSS"| F["displayStatus<br/>Configurable RGB"]
 
-    F -->|Armed Home / Armed Away| G[Red Tile rgb 255,0,0]
-    F -->|Disarmed| H[Green Tile rgb 0,150,0]
-    F -->|Other / Unknown| I[Amber Tile #d97706]
+    F -->|"Armed Home / Away"| G["Armed Color<br/>rgb(255,0,0)"]
+    F -->|"Disarmed"| H["Disarmed Color<br/>rgb(0,150,0)"]
+    F -->|"Other / Unknown"| I["Unknown Color<br/>rgb(217,119,6)"]
 
-    G --> J[Hubitat Dashboard<br/>Attribute Tile]
+    G --> J["Hubitat Dashboard<br/>Attribute Tile"]
     H --> J
     I --> J
 ```

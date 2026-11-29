@@ -26,9 +26,17 @@ metadata {
         attribute "displayStatus", "string"
 
         command "setVariable", [[name: "Value*", type: "STRING", description: "Alarm state (e.g., Armed Home, Armed Away, Disarmed)"]]
+        command "setColors", [
+            [name: "Armed Color", type: "STRING", description: "CSS/RGB color for Armed Home / Away (default: rgb(255,0,0))"],
+            [name: "Disarmed Color", type: "STRING", description: "CSS/RGB color for Disarmed (default: rgb(0,150,0))"],
+            [name: "Unknown Color", type: "STRING", description: "CSS/RGB color for Other/Unknown (default: rgb(217,119,6))"]
+        ]
     }
 
     preferences {
+        input name: "armedColor", type: "string", title: "Armed Home / Away Color (RGB or Hex)", defaultValue: "rgb(255,0,0)"
+        input name: "disarmedColor", type: "string", title: "Disarmed Color (RGB or Hex)", defaultValue: "rgb(0,150,0)"
+        input name: "unknownColor", type: "string", title: "Other / Unknown Color (RGB or Hex)", defaultValue: "rgb(217,119,6)"
         input name: "logEnable", type: "bool", title: "Enable debug logging (auto-off after 30 minutes)", defaultValue: true
     }
 }
@@ -56,6 +64,22 @@ def initialize() {
     }
 }
 
+def setColors(String armed, String disarmed, String unknown) {
+    if (armed?.trim()) {
+        device.updateSetting("armedColor", [value: armed.trim(), type: "string"])
+    }
+    if (disarmed?.trim()) {
+        device.updateSetting("disarmedColor", [value: disarmed.trim(), type: "string"])
+    }
+    if (unknown?.trim()) {
+        device.updateSetting("unknownColor", [value: unknown.trim(), type: "string"])
+    }
+    String currentVar = device.currentValue("variable")
+    if (currentVar) {
+        setVariable(currentVar)
+    }
+}
+
 def setVariable(String value) {
     String cleanVal = value?.trim() ?: ""
     logDebug("setVariable('${cleanVal}')")
@@ -65,6 +89,10 @@ def setVariable(String value) {
     String bgColor
     String textColor = "#ffffff"
 
+    String activeArmedColor = armedColor?.trim() ?: "rgb(255,0,0)"
+    String activeDisarmedColor = disarmedColor?.trim() ?: "rgb(0,150,0)"
+    String activeUnknownColor = unknownColor?.trim() ?: "rgb(217,119,6)"
+
     switch (cleanVal.toLowerCase()) {
         case "armed_home":
         case "alarm_home":
@@ -72,24 +100,24 @@ def setVariable(String value) {
         case "armed stay":
             displayText = "Armed Home"
             cssClass = "alarm-armed"
-            bgColor = "rgb(255,0,0)"
+            bgColor = activeArmedColor
             break
         case "armed_away":
         case "alarm_away":
         case "armed away":
             displayText = "Armed Away"
             cssClass = "alarm-armed"
-            bgColor = "rgb(255,0,0)"
+            bgColor = activeArmedColor
             break
         case "disarmed":
             displayText = "Disarmed"
             cssClass = "alarm-disarmed"
-            bgColor = "rgb(0,150,0)"
+            bgColor = activeDisarmedColor
             break
         default:
             displayText = cleanVal ? cleanVal.replace('_', ' ').split(/\s+/).collect { it.toLowerCase().capitalize() }.join(' ') : ""
             cssClass = "alarm-unknown"
-            bgColor = "#d97706"
+            bgColor = activeUnknownColor
             break
     }
 

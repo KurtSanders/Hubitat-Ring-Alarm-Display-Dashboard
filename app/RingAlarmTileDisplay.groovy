@@ -32,6 +32,9 @@ def mainPage() {
     dynamicPage(name: "mainPage", title: "Alexa Ring Location & Dashboard Sync", install: true, uninstall: true) {
         section("Child Device Configuration") {
             input name: "childDeviceName", type: "text", title: "Child Device Name", defaultValue: "Ring Status Display", required: true
+            input name: "armedColor", type: "text", title: "Armed Home / Away Color (RGB or Hex)", defaultValue: "rgb(255,0,0)", required: true
+            input name: "disarmedColor", type: "text", title: "Disarmed Color (RGB or Hex)", defaultValue: "rgb(0,150,0)", required: true
+            input name: "unknownColor", type: "text", title: "Other / Unknown Color (RGB or Hex)", defaultValue: "rgb(217,119,6)", required: true
         }
         section("Ring Location Device") {
             paragraph "Select your Hubitat Ring Location device and its locationMode attribute to mirror into the display tile."
@@ -108,6 +111,7 @@ def initialize() {
         runIn(1800, logsOff)
     }
     def child = createOrUpdateChildDevice()
+    child?.setColors(armedColor ?: "rgb(255,0,0)", disarmedColor ?: "rgb(0,150,0)", unknownColor ?: "rgb(217,119,6)")
     if (sourceDevice && sourceAttribute) {
         subscribe(sourceDevice, sourceAttribute, sourceEventHandler)
         def currentVal = sourceDevice.currentValue(sourceAttribute)
