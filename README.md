@@ -5,26 +5,40 @@ A Hubitat Elevation parent app and child device driver for displaying alarm stat
 ## Architecture & Flow
 
 ```mermaid
+%%{init: {'flowchart': {'padding': 20, 'nodeSpacing': 30, 'rankSpacing': 40}}}%%
 flowchart TD
-    R["Ring Alarm<br/>Base Station"] -->|"Real-Time<br/>Ring Skill"| AL["Alexa App<br/>3 Alarm Modes"]
-    AL -->|"Armed Stay / Away / Disarmed"| AR["3 User Alexa<br/>Routines"]
-    AR -->|"Amazon Echo Skill"| V["3 Hubitat Virtual Switches<br/>1s Auto-Off"]
-    V -->|"Switch ON"| B["Parent App<br/>Alexa Ring Location & Dashboard Sync"]
-    A["Ring Location Device<br/>locationMode"] -->|"Attribute Change"| B
-    B -->|"Optional Command<br/>armed_home / armed_away / disarmed"| T["Target Device<br/>Ring - Alarm State"]
-    B -->|"Title-Case Text"| D["Child Device<br/>Alarm Status Display Child"]
-    C["Rule Machine<br/>Manual Command"] -->|"setVariable"| D
+    R["Ring Alarm<br/>Base Station"] -->|"Ring Skill<br/>Real-Time"| AL["Alexa App<br/>3 Alarm Modes"]
+    AL -->|"Armed Stay / Away<br/>/ Disarmed"| AR["3 User Alexa<br/>Routines"]
+    AR -->|"Amazon Echo<br/>Skill"| V["3 Virtual Switches<br/>1s Auto-Off"]
+    V -->|"Switch ON"| B["Parent App<br/>Alexa Ring Sync"]
+    A["Ring Location<br/>locationMode"] -->|"Attribute<br/>Change"| B
+    B -->|"Optional Command<br/>armed_home / away"| T["Target Device<br/>Ring Alarm State"]
+    B -->|"Title-Case<br/>Text"| D["Child Device<br/>Display Driver"]
+    C["Rule Machine<br/>Manual Cmd"] -->|"setVariable"| D
 
-    D -->|"Plain Text"| E["variable<br/>Armed Home / Away / Disarmed"]
-    D -->|"Inline HTML/CSS"| F["displayStatus<br/>Configurable RGB"]
+    D -->|"Plain Text"| E["variable Attr<br/>Armed Home / Away"]
+    D -->|"Inline HTML"| F["displayStatus<br/>Custom RGB"]
 
-    F -->|"Armed Home / Away"| G["Armed Color<br/>rgb(255,0,0)"]
+    F -->|"Armed Home<br/>or Away"| G["Armed Color<br/>rgb(255,0,0)"]
     F -->|"Disarmed"| H["Disarmed Color<br/>rgb(0,150,0)"]
-    F -->|"Other / Unknown"| I["Unknown Color<br/>rgb(217,119,6)"]
+    F -->|"Other /<br/>Unknown"| I["Unknown Color<br/>rgb(0, 255, 0)"]
 
-    G --> J["Hubitat Dashboard<br/>Attribute Tile"]
+    G --> J["Hubitat<br/>Dashboard Tile"]
     H --> J
     I --> J
+
+    style R fill:#1e3a8a,color:#ffffff,stroke:#1d4ed8
+    style AL fill:#1e40af,color:#ffffff,stroke:#2563eb
+    style AR fill:#1d4ed8,color:#ffffff,stroke:#3b82f6
+    style V fill:#0f766e,color:#ffffff,stroke:#115e59
+    style A fill:#0f766e,color:#ffffff,stroke:#115e59
+    style B fill:#0d9488,color:#ffffff,stroke:#0f766e
+    style T fill:#334155,color:#ffffff,stroke:#475569
+    style D fill:#0284c7,color:#ffffff,stroke:#0369a1
+    style G fill:#ff0000,color:#ffffff,stroke:#b91c1c
+    style H fill:#009600,color:#ffffff,stroke:#166534
+    style I fill:#00ff00,color:#000000,stroke:#15803d
+    style J fill:#1e293b,color:#ffffff,stroke:#334155
 ```
 
 ## Features
@@ -45,16 +59,29 @@ flowchart TD
 | `armed_home` / `Armed Stay` / `Armed Home` | `Armed Home` | `alarm-armed` | Red (`rgb(255,0,0)`) | White (`#ffffff`) |
 | `armed_away` / `Armed Away` | `Armed Away` | `alarm-armed` | Red (`rgb(255,0,0)`) | White (`#ffffff`) |
 | `disarmed` / `Disarmed` | `Disarmed` | `alarm-disarmed` | Green (`rgb(0,150,0)`) | White (`#ffffff`) |
-| Any other value | Title-cased text | `alarm-unknown` | Amber (`#d97706`) | White (`#ffffff`) |
+| Any other value | Title-cased text | `alarm-unknown` | Green (`rgb(0, 255, 0)`) | White (`#ffffff`) |
 
 ## Setup Steps Overview
 
 ```mermaid
-flowchart LR
-    S1[1. Install via HPM<br/>App & Child Driver] --> S2[2. Add User App<br/>Pick Ring Location &<br/>Create 3 Virtual Switches]
-    S2 --> S3[3. Amazon Echo Skill<br/>Share 3 Virtual Switches<br/>to Alexa]
-    S3 --> S4[4. Alexa iOS App<br/>Create 3 Routines:<br/>Armed Stay, Away, Disarmed]
-    S4 --> S5[5. Hubitat Dashboard<br/>Add Attribute Tile displayStatus<br/>+ Optional Full-Tile CSS]
+%%{init: {'flowchart': {'padding': 20, 'nodeSpacing': 25, 'rankSpacing': 35}}}%%
+flowchart TD
+    S1["1. Install via HPM<br/>Use packageManifest.json URL<br/>Installs App & Child Driver"] --> S2["2. Add User App<br/>Select Ring Location Device<br/>Confirm locationMode Attr"]
+    S2 --> S3["3. Child & Colors<br/>Set Display Device Name<br/>Customize 3 RGB Tile Colors"]
+    S3 --> S4["4. Virtual Switches<br/>Keep Auto-Create ON for 3<br/>1s Momentary Child Switches"]
+    S4 --> S5["5. Target Device<br/>Optional: Pick Ring Alarm State<br/>& setLocationMode Command"]
+    S5 --> S6["6. Amazon Echo Skill<br/>Share 3 Virtual Switches<br/>with Alexa in Hubitat"]
+    S6 --> S7["7. Alexa iOS App<br/>Create 3 Routines:<br/>Armed Stay, Away, Disarmed"]
+    S7 --> S8["8. Hubitat Dashboard<br/>Add Attribute Tile: displayStatus<br/>+ Optional Full-Tile CSS"]
+
+    style S1 fill:#334155,color:#ffffff,stroke:#475569
+    style S2 fill:#0f766e,color:#ffffff,stroke:#115e59
+    style S3 fill:#0f766e,color:#ffffff,stroke:#115e59
+    style S4 fill:#0d9488,color:#ffffff,stroke:#0f766e
+    style S5 fill:#0d9488,color:#ffffff,stroke:#0f766e
+    style S6 fill:#0284c7,color:#ffffff,stroke:#0369a1
+    style S7 fill:#1d4ed8,color:#ffffff,stroke:#2563eb
+    style S8 fill:#1e293b,color:#ffffff,stroke:#334155
 ```
 
 ## Installation via Hubitat Package Manager (HPM)
@@ -92,5 +119,5 @@ By default, `displayStatus` colors the inner content box while the outer tile us
 ```css
 #tile-164:has(.alarm-armed) { background-color: rgb(255,0,0) !important; }
 #tile-164:has(.alarm-disarmed) { background-color: rgb(0,150,0) !important; }
-#tile-164:has(.alarm-unknown) { background-color: #d97706 !important; }
+#tile-164:has(.alarm-unknown) { background-color: rgb(0, 255, 0) !important; }
 ```
