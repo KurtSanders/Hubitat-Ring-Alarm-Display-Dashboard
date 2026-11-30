@@ -5,18 +5,18 @@ A Hubitat Elevation parent app and child device driver for displaying alarm stat
 ## Architecture & Flow
 
 ```mermaid
-%%{init: {'flowchart': {'padding': 20, 'nodeSpacing': 30, 'rankSpacing': 40}}}%%
+%%{init: {'flowchart': {'htmlLabels': false, 'padding': 20, 'nodeSpacing': 30, 'rankSpacing': 40}}}%%
 flowchart TD
     R["Ring Alarm<br/>Base Station"] -->|"Ring Skill<br/>Real-Time"| AL["Alexa App<br/>3 Alarm Modes"]
     AL -->|"Armed Stay / Away<br/>/ Disarmed"| AR["3 User Alexa<br/>Routines"]
-    AR -->|"Amazon Echo<br/>Skill"| V["3 Virtual Switches<br/>1s Auto-Off"]
+    AR -->|"Amazon Echo<br/>Skill"| V["3 Virtual<br/>Switches (1s)"]
     V -->|"Switch ON"| B["Parent App<br/>Alexa Ring Sync"]
     A["Ring Location<br/>locationMode"] -->|"Attribute<br/>Change"| B
-    B -->|"Optional Command<br/>armed_home / away"| T["Target Device<br/>Ring Alarm State"]
+    B -->|"Optional Cmd<br/>armed_home / away"| T["Target Device<br/>Ring Alarm"]
     B -->|"Title-Case<br/>Text"| D["Child Device<br/>Display Driver"]
     C["Rule Machine<br/>Manual Cmd"] -->|"setVariable"| D
 
-    D -->|"Plain Text"| E["variable Attr<br/>Armed Home / Away"]
+    D -->|"Plain Text"| E["variable Attr<br/>Armed / Disarm"]
     D -->|"Inline HTML"| F["displayStatus<br/>Custom RGB"]
 
     F -->|"Armed Home<br/>or Away"| G["Armed Color<br/>rgb(255,0,0)"]
@@ -33,8 +33,11 @@ flowchart TD
     style V fill:#0f766e,color:#ffffff,stroke:#115e59
     style A fill:#0f766e,color:#ffffff,stroke:#115e59
     style B fill:#0d9488,color:#ffffff,stroke:#0f766e
+    style C fill:#475569,color:#ffffff,stroke:#64748b
     style T fill:#334155,color:#ffffff,stroke:#475569
     style D fill:#0284c7,color:#ffffff,stroke:#0369a1
+    style E fill:#334155,color:#ffffff,stroke:#475569
+    style F fill:#0369a1,color:#ffffff,stroke:#0284c7
     style G fill:#ff0000,color:#ffffff,stroke:#b91c1c
     style H fill:#009600,color:#ffffff,stroke:#166534
     style I fill:#ffff00,color:#000000,stroke:#ca8a04
@@ -64,15 +67,15 @@ flowchart TD
 ## Setup Steps Overview
 
 ```mermaid
-%%{init: {'flowchart': {'padding': 20, 'nodeSpacing': 25, 'rankSpacing': 35}}}%%
+%%{init: {'flowchart': {'htmlLabels': false, 'padding': 20, 'nodeSpacing': 25, 'rankSpacing': 35}}}%%
 flowchart TD
-    S1["1. Install via HPM<br/>Use packageManifest.json URL<br/>Installs App & Child Driver"] --> S2["2. Add User App<br/>Select Ring Location Device<br/>Confirm locationMode Attr"]
-    S2 --> S3["3. Child & Colors<br/>Set Display Device Name<br/>Customize 3 RGB Tile Colors"]
-    S3 --> S4["4. Virtual Switches<br/>Keep Auto-Create ON for 3<br/>1s Momentary Child Switches"]
-    S4 --> S5["5. Target Device<br/>Optional: Pick Ring Alarm State<br/>& setLocationMode Command"]
-    S5 --> S6["6. Amazon Echo Skill<br/>Share 3 Virtual Switches<br/>with Alexa in Hubitat"]
-    S6 --> S7["7. Alexa iOS App<br/>Create 3 Routines:<br/>Armed Stay, Away, Disarmed"]
-    S7 --> S8["8. Hubitat Dashboard<br/>Add Attribute Tile: displayStatus<br/>+ Optional Full-Tile CSS"]
+    S1["1. Install via HPM<br/>Paste Manifest URL<br/>App & Child Driver"] --> S2["2. Add User App<br/>Pick Ring Location<br/>Use locationMode"]
+    S2 --> S3["3. Child & Colors<br/>Set Device Name<br/>Pick 3 RGB Colors"]
+    S3 --> S4["4. Virtual Switches<br/>Auto-Create 3<br/>1s Momentary"]
+    S4 --> S5["5. Target Device<br/>Pick Alarm State<br/>setLocationMode"]
+    S5 --> S6["6. Echo Skill App<br/>Share 3 Switches<br/>with Alexa"]
+    S6 --> S7["7. Alexa iOS App<br/>3 Routines: Stay,<br/>Away, Disarmed"]
+    S7 --> S8["8. Dashboard Tile<br/>Add displayStatus<br/>+ Optional CSS"]
 
     style S1 fill:#334155,color:#ffffff,stroke:#475569
     style S2 fill:#0f766e,color:#ffffff,stroke:#115e59
