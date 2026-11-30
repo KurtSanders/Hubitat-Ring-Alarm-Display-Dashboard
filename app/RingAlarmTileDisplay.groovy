@@ -32,9 +32,9 @@ def mainPage() {
     dynamicPage(name: "mainPage", title: "Alexa Ring Location & Dashboard Sync", install: true, uninstall: true) {
         section("Child Device Configuration") {
             input name: "childDeviceName", type: "text", title: "Child Device Name", defaultValue: "Ring Status Display", required: true
-            input name: "armedColor", type: "text", title: "Armed Home / Away Color (RGB or Hex)", defaultValue: "rgb(255,0,0)", required: true
-            input name: "disarmedColor", type: "text", title: "Disarmed Color (RGB or Hex)", defaultValue: "rgb(0,150,0)", required: true
-            input name: "unknownColor", type: "text", title: "Other / Unknown Color (RGB or Hex)", defaultValue: "rgb(255,255,0)", required: true
+            input name: "armedColor", type: "color", title: "Armed Home / Away Color", defaultValue: "#ff0000", required: true
+            input name: "disarmedColor", type: "color", title: "Disarmed Color", defaultValue: "#009600", required: true
+            input name: "unknownColor", type: "color", title: "Other / Unknown Color", defaultValue: "#ffff00", required: true
         }
         section("Ring Location Device") {
             paragraph "Select your Hubitat Ring Location device and its locationMode attribute to mirror into the display tile."
@@ -111,7 +111,11 @@ def initialize() {
         runIn(1800, logsOff)
     }
     def child = createOrUpdateChildDevice()
-    child?.setColors(armedColor ?: "rgb(255,0,0)", disarmedColor ?: "rgb(0,150,0)", unknownColor ?: "rgb(255,255,0)")
+    child?.setColors(
+        resolveColorCss(armedColor, "rgb(255,0,0)"),
+        resolveColorCss(disarmedColor, "rgb(0,150,0)"),
+        resolveColorCss(unknownColor, "rgb(255,255,0)")
+    )
     if (sourceDevice && sourceAttribute) {
         subscribe(sourceDevice, sourceAttribute, sourceEventHandler)
         def currentVal = sourceDevice.currentValue(sourceAttribute)
@@ -255,6 +259,24 @@ private void updateAlarmState(String rawState, String friendlyState) {
         logDebug("Calling ${targetDevice.displayName}.${targetCommand}('${valueToSend}')")
         targetDevice."${targetCommand}"(valueToSend)
     }
+}
+
+private String resolveColorCss(def colorVal, String fallback) {
+    if (!colorVal) {
+        return fallback
+    }
+    if (colorVal instanceof Map) {
+        if (colorVal.containsKey("red") && colorVal.containsKey("green") && colorVal.containsKey("blue")) {
+            return "rgb(${colorVal.red},${colorVal.green},${colorVal.blue})"
+        }
+        def rgb = hubitat.helper.ColorUtils.hsvToRGB([
+            (colorVal.hue ?: 0) as Integer,
+            (colorVal.saturation ?: 0) as Integer,
+            (colorVal.level != null ? colorVal.level : 100) as Integer
+        ])
+        return "rgb(${rgb[0]},${rgb[1]},${rgb[2]})"
+    }
+    return colorVal.toString().trim() ?: fallback
 }
 
 def logsOff() {
