@@ -67,7 +67,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    S1["&nbsp;&nbsp;1. Install HPM&nbsp;&nbsp;<br/>&nbsp;&nbsp;Paste Manifest&nbsp;&nbsp;<br/>&nbsp;&nbsp;App & Driver&nbsp;&nbsp;"] --> S2["&nbsp;&nbsp;2. Add User App&nbsp;&nbsp;<br/>&nbsp;&nbsp;Ring Location&nbsp;&nbsp;<br/>&nbsp;&nbsp;locationMode&nbsp;&nbsp;"]
+    S1["&nbsp;&nbsp;1. Install HPM&nbsp;&nbsp;<br/>&nbsp;&nbsp;Search Package&nbsp;&nbsp;<br/>&nbsp;&nbsp;App & Driver&nbsp;&nbsp;"] --> S2["&nbsp;&nbsp;2. Add User App&nbsp;&nbsp;<br/>&nbsp;&nbsp;Ring Location&nbsp;&nbsp;<br/>&nbsp;&nbsp;locationMode&nbsp;&nbsp;"]
     S2 --> S3["&nbsp;&nbsp;3. Child & RGB&nbsp;&nbsp;<br/>&nbsp;&nbsp;Device Name&nbsp;&nbsp;<br/>&nbsp;&nbsp;3 Tile Colors&nbsp;&nbsp;"]
     S3 --> S4["&nbsp;&nbsp;4. Switches&nbsp;&nbsp;<br/>&nbsp;&nbsp;Auto-Create 3&nbsp;&nbsp;<br/>&nbsp;&nbsp;1s Momentary&nbsp;&nbsp;"]
     S4 --> S5["&nbsp;&nbsp;5. Target Dev&nbsp;&nbsp;<br/>&nbsp;&nbsp;Alarm State&nbsp;&nbsp;<br/>&nbsp;&nbsp;Set Mode Cmd&nbsp;&nbsp;"]
@@ -87,11 +87,8 @@ flowchart TD
 
 ## Installation via Hubitat Package Manager (HPM)
 
-1. In Hubitat, open **Apps** → **Hubitat Package Manager** → **Install** → **From a URL**.
-2. Paste the `packageManifest.json` raw URL:
-   ```text
-   https://raw.githubusercontent.com/KurtSanders/Hubitat-Ring-Alarm-Display-Dashboard/refs/heads/main/packageManifest.json
-   ```
+1. In Hubitat, open **Apps** → **Hubitat Package Manager** → **Install** → **Search by Keywords**.
+2. Search for **`Alexa Ring Location & Dashboard Sync`**.
 3. Complete the HPM installation to install both the **Alexa Ring Location & Dashboard Sync** app and **Alarm Status Display Child** driver.
 
 ## Setup
@@ -124,3 +121,10 @@ By default, `displayStatus` colors the inner content box while the outer tile us
 ```
 
 > **Note:** If you customize the RGB colors in the app's **Child Device Configuration**, update the `background-color` values in your Dashboard CSS to match.
+
+## Optional: Control `locationMode` from Hubitat Dashboard
+
+The `displayStatus` **Attribute** tile is read-only, so tapping it will not send a command. However, you can add the 3 child virtual switches (`Ring Armed Stay/Home`, `Ring Armed Away`, and `Ring Disarmed`) directly to your Hubitat Dashboard as **Switch** tiles:
+
+- Tapping any of the 3 switch tiles turns it `on` (it resets to `off` after 1 second), which updates both your **Ring Status Display** tile and your **Target Device** (`Ring - Alarm State`) via `setLocationMode(...)`.
+- **Caveat:** Tapping these switches on the Dashboard will only arm or disarm your *physical* Ring Alarm Base Station if your **Target Device** is connected two-way to Ring (such as through the Unofficial Ring Integration). If it is only a local Hubitat status device, tapping the switches updates Hubitat's `locationMode` and display tile without changing the Ring Base Station itself.
