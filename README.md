@@ -21,7 +21,7 @@ flowchart TD
 
     F -->|"Armed Home<br/>or Away"| G["Armed Color<br/>rgb(255,0,0)"]
     F -->|"Disarmed"| H["Disarmed Color<br/>rgb(0,150,0)"]
-    F -->|"Other /<br/>Unknown"| I["Unknown Color<br/>rgb(0, 255, 0)"]
+    F -->|"Other /<br/>Unknown"| I["Unknown Color<br/>rgb(255,255,0)"]
 
     G --> J["Hubitat<br/>Dashboard Tile"]
     H --> J
@@ -37,7 +37,7 @@ flowchart TD
     style D fill:#0284c7,color:#ffffff,stroke:#0369a1
     style G fill:#ff0000,color:#ffffff,stroke:#b91c1c
     style H fill:#009600,color:#ffffff,stroke:#166534
-    style I fill:#00ff00,color:#000000,stroke:#15803d
+    style I fill:#ffff00,color:#000000,stroke:#ca8a04
     style J fill:#1e293b,color:#ffffff,stroke:#334155
 ```
 
@@ -59,7 +59,7 @@ flowchart TD
 | `armed_home` / `Armed Stay` / `Armed Home` | `Armed Home` | `alarm-armed` | Red (`rgb(255,0,0)`) | White (`#ffffff`) |
 | `armed_away` / `Armed Away` | `Armed Away` | `alarm-armed` | Red (`rgb(255,0,0)`) | White (`#ffffff`) |
 | `disarmed` / `Disarmed` | `Disarmed` | `alarm-disarmed` | Green (`rgb(0,150,0)`) | White (`#ffffff`) |
-| Any other value | Title-cased text | `alarm-unknown` | Green (`rgb(0, 255, 0)`) | White (`#ffffff`) |
+| Any other value | Title-cased text | `alarm-unknown` | Yellow (`rgb(255,255,0)`) | Black (`#000000`) |
 
 ## Setup Steps Overview
 
@@ -119,5 +119,5 @@ By default, `displayStatus` colors the inner content box while the outer tile us
 ```css
 #tile-164:has(.alarm-armed) { background-color: rgb(255,0,0) !important; }
 #tile-164:has(.alarm-disarmed) { background-color: rgb(0,150,0) !important; }
-#tile-164:has(.alarm-unknown) { background-color: rgb(0, 255, 0) !important; }
+#tile-164:has(.alarm-unknown) { background-color: rgb(255,255,0) !important; }
 ```

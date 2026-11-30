@@ -29,14 +29,14 @@ metadata {
         command "setColors", [
             [name: "Armed Color", type: "STRING", description: "CSS/RGB color for Armed Home / Away (default: rgb(255,0,0))"],
             [name: "Disarmed Color", type: "STRING", description: "CSS/RGB color for Disarmed (default: rgb(0,150,0))"],
-            [name: "Unknown Color", type: "STRING", description: "CSS/RGB color for Other/Unknown (default: rgb(0, 255, 0))"]
+            [name: "Unknown Color", type: "STRING", description: "CSS/RGB color for Other/Unknown (default: rgb(255,255,0))"]
         ]
     }
 
     preferences {
         input name: "armedColor", type: "string", title: "Armed Home / Away Color (RGB or Hex)", defaultValue: "rgb(255,0,0)"
         input name: "disarmedColor", type: "string", title: "Disarmed Color (RGB or Hex)", defaultValue: "rgb(0,150,0)"
-        input name: "unknownColor", type: "string", title: "Other / Unknown Color (RGB or Hex)", defaultValue: "rgb(0, 255, 0)"
+        input name: "unknownColor", type: "string", title: "Other / Unknown Color (RGB or Hex)", defaultValue: "rgb(255,255,0)"
         input name: "logEnable", type: "bool", title: "Enable debug logging (auto-off after 30 minutes)", defaultValue: true
     }
 }
@@ -91,7 +91,7 @@ def setVariable(String value) {
 
     String activeArmedColor = armedColor?.trim() ?: "rgb(255,0,0)"
     String activeDisarmedColor = disarmedColor?.trim() ?: "rgb(0,150,0)"
-    String activeUnknownColor = unknownColor?.trim() ?: "rgb(0, 255, 0)"
+    String activeUnknownColor = unknownColor?.trim() ?: "rgb(255,255,0)"
 
     switch (cleanVal.toLowerCase()) {
         case "armed_home":
@@ -118,6 +118,9 @@ def setVariable(String value) {
             displayText = cleanVal ? cleanVal.replace('_', ' ').split(/\s+/).collect { it.toLowerCase().capitalize() }.join(' ') : ""
             cssClass = "alarm-unknown"
             bgColor = activeUnknownColor
+            if (bgColor.toLowerCase().replaceAll(/\s+/, "") in ["rgb(255,255,0)", "#ffff00", "yellow"]) {
+                textColor = "#000000"
+            }
             break
     }
 
