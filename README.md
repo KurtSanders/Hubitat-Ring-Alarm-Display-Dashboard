@@ -5,25 +5,24 @@ A Hubitat Elevation parent app and child device driver for displaying alarm stat
 ## Architecture & Flow
 
 ```mermaid
-%%{init: {'flowchart': {'htmlLabels': false, 'padding': 20, 'nodeSpacing': 30, 'rankSpacing': 40}}}%%
 flowchart TD
-    R["Ring Alarm<br/>Base Station"] -->|"Ring Skill<br/>Real-Time"| AL["Alexa App<br/>3 Alarm Modes"]
-    AL -->|"Armed Stay / Away<br/>/ Disarmed"| AR["3 User Alexa<br/>Routines"]
-    AR -->|"Amazon Echo<br/>Skill"| V["3 Virtual<br/>Switches (1s)"]
-    V -->|"Switch ON"| B["Parent App<br/>Alexa Ring Sync"]
-    A["Ring Location<br/>locationMode"] -->|"Attribute<br/>Change"| B
-    B -->|"Optional Cmd<br/>armed_home / away"| T["Target Device<br/>Ring Alarm"]
-    B -->|"Title-Case<br/>Text"| D["Child Device<br/>Display Driver"]
-    C["Rule Machine<br/>Manual Cmd"] -->|"setVariable"| D
+    R["&nbsp;&nbsp;Ring Alarm&nbsp;&nbsp;<br/>&nbsp;&nbsp;Base Station&nbsp;&nbsp;"] -->|"Ring Skill<br/>Real-Time"| AL["&nbsp;&nbsp;Alexa App&nbsp;&nbsp;<br/>&nbsp;&nbsp;3 Alarm Modes&nbsp;&nbsp;"]
+    AL -->|"Armed Stay / Away<br/>/ Disarmed"| AR["&nbsp;&nbsp;3 User Alexa&nbsp;&nbsp;<br/>&nbsp;&nbsp;Routines&nbsp;&nbsp;"]
+    AR -->|"Amazon Echo<br/>Skill"| V["&nbsp;&nbsp;3 Virtual&nbsp;&nbsp;<br/>&nbsp;&nbsp;Switches (1s)&nbsp;&nbsp;"]
+    V -->|"Switch ON"| B["&nbsp;&nbsp;Parent App&nbsp;&nbsp;<br/>&nbsp;&nbsp;Alexa Ring Sync&nbsp;&nbsp;"]
+    A["&nbsp;&nbsp;Ring Location&nbsp;&nbsp;<br/>&nbsp;&nbsp;locationMode&nbsp;&nbsp;"] -->|"Attribute<br/>Change"| B
+    B -->|"Optional Cmd<br/>armed_home / away"| T["&nbsp;&nbsp;Target Device&nbsp;&nbsp;<br/>&nbsp;&nbsp;Ring Alarm&nbsp;&nbsp;"]
+    B -->|"Title-Case<br/>Text"| D["&nbsp;&nbsp;Child Device&nbsp;&nbsp;<br/>&nbsp;&nbsp;Display Driver&nbsp;&nbsp;"]
+    C["&nbsp;&nbsp;Rule Machine&nbsp;&nbsp;<br/>&nbsp;&nbsp;Manual Cmd&nbsp;&nbsp;"] -->|"setVariable"| D
 
-    D -->|"Plain Text"| E["variable Attr<br/>Armed / Disarm"]
-    D -->|"Inline HTML"| F["displayStatus<br/>Custom RGB"]
+    D -->|"Plain Text"| E["&nbsp;&nbsp;variable Attr&nbsp;&nbsp;<br/>&nbsp;&nbsp;Armed / Disarm&nbsp;&nbsp;"]
+    D -->|"Inline HTML"| F["&nbsp;&nbsp;displayStatus&nbsp;&nbsp;<br/>&nbsp;&nbsp;Custom RGB&nbsp;&nbsp;"]
 
-    F -->|"Armed Home<br/>or Away"| G["Armed Color<br/>rgb(255,0,0)"]
-    F -->|"Disarmed"| H["Disarmed Color<br/>rgb(0,150,0)"]
-    F -->|"Other /<br/>Unknown"| I["Unknown Color<br/>rgb(255,255,0)"]
+    F -->|"Armed Home<br/>or Away"| G["&nbsp;&nbsp;Armed Color&nbsp;&nbsp;<br/>&nbsp;&nbsp;rgb(255,0,0)&nbsp;&nbsp;"]
+    F -->|"Disarmed"| H["&nbsp;&nbsp;Disarmed Color&nbsp;&nbsp;<br/>&nbsp;&nbsp;rgb(0,150,0)&nbsp;&nbsp;"]
+    F -->|"Other /<br/>Unknown"| I["&nbsp;&nbsp;Unknown Color&nbsp;&nbsp;<br/>&nbsp;&nbsp;rgb(255,255,0)&nbsp;&nbsp;"]
 
-    G --> J["Hubitat<br/>Dashboard Tile"]
+    G --> J["&nbsp;&nbsp;Hubitat&nbsp;&nbsp;<br/>&nbsp;&nbsp;Dashboard Tile&nbsp;&nbsp;"]
     H --> J
     I --> J
 
@@ -67,15 +66,14 @@ flowchart TD
 ## Setup Steps Overview
 
 ```mermaid
-%%{init: {'flowchart': {'htmlLabels': false, 'padding': 20, 'nodeSpacing': 25, 'rankSpacing': 35}}}%%
 flowchart TD
-    S1["1. Install via HPM<br/>Paste Manifest URL<br/>App & Child Driver"] --> S2["2. Add User App<br/>Pick Ring Location<br/>Use locationMode"]
-    S2 --> S3["3. Child & Colors<br/>Set Device Name<br/>Pick 3 RGB Colors"]
-    S3 --> S4["4. Virtual Switches<br/>Auto-Create 3<br/>1s Momentary"]
-    S4 --> S5["5. Target Device<br/>Pick Alarm State<br/>setLocationMode"]
-    S5 --> S6["6. Echo Skill App<br/>Share 3 Switches<br/>with Alexa"]
-    S6 --> S7["7. Alexa iOS App<br/>3 Routines: Stay,<br/>Away, Disarmed"]
-    S7 --> S8["8. Dashboard Tile<br/>Add displayStatus<br/>+ Optional CSS"]
+    S1["&nbsp;&nbsp;1. Install HPM&nbsp;&nbsp;<br/>&nbsp;&nbsp;Paste Manifest&nbsp;&nbsp;<br/>&nbsp;&nbsp;App & Driver&nbsp;&nbsp;"] --> S2["&nbsp;&nbsp;2. Add User App&nbsp;&nbsp;<br/>&nbsp;&nbsp;Ring Location&nbsp;&nbsp;<br/>&nbsp;&nbsp;locationMode&nbsp;&nbsp;"]
+    S2 --> S3["&nbsp;&nbsp;3. Child & RGB&nbsp;&nbsp;<br/>&nbsp;&nbsp;Device Name&nbsp;&nbsp;<br/>&nbsp;&nbsp;3 Tile Colors&nbsp;&nbsp;"]
+    S3 --> S4["&nbsp;&nbsp;4. Switches&nbsp;&nbsp;<br/>&nbsp;&nbsp;Auto-Create 3&nbsp;&nbsp;<br/>&nbsp;&nbsp;1s Momentary&nbsp;&nbsp;"]
+    S4 --> S5["&nbsp;&nbsp;5. Target Dev&nbsp;&nbsp;<br/>&nbsp;&nbsp;Alarm State&nbsp;&nbsp;<br/>&nbsp;&nbsp;setLocationMode&nbsp;&nbsp;"]
+    S5 --> S6["&nbsp;&nbsp;6. Echo Skill&nbsp;&nbsp;<br/>&nbsp;&nbsp;Share 3 Sw&nbsp;&nbsp;<br/>&nbsp;&nbsp;with Alexa&nbsp;&nbsp;"]
+    S6 --> S7["&nbsp;&nbsp;7. Alexa iOS&nbsp;&nbsp;<br/>&nbsp;&nbsp;3 Routines:&nbsp;&nbsp;<br/>&nbsp;&nbsp;Stay/Away/Off&nbsp;&nbsp;"]
+    S7 --> S8["&nbsp;&nbsp;8. Dashboard&nbsp;&nbsp;<br/>&nbsp;&nbsp;displayStatus&nbsp;&nbsp;<br/>&nbsp;&nbsp;+ Custom CSS&nbsp;&nbsp;"]
 
     style S1 fill:#334155,color:#ffffff,stroke:#475569
     style S2 fill:#0f766e,color:#ffffff,stroke:#115e59
