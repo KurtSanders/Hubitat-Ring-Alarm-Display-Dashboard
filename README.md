@@ -115,10 +115,12 @@ flowchart TD
 
 ## Optional: Full-Tile Hubitat Dashboard Custom CSS
 
-By default, `displayStatus` colors the inner content box while the outer tile uses your Dashboard's **Attribute** template background. To color the **entire** outer tile (including behind the tile title and `⋮` menu), open Hubitat Dashboard **Options → Advanced → CSS** and add the following, replacing `164` with your tile ID:
+By default, `displayStatus` colors the inner content box while the outer tile uses your Dashboard's **Attribute** template (or custom tile) background. If you have a custom tile background color set—or want the **entire** outer tile (including behind the tile title and `⋮` menu) to match the alarm color—open Hubitat Dashboard **Options → Advanced → CSS** and add the following (replacing `164` with your tile's ID from the top of its `⋮` settings dialog, or using `.tile` instead of `#tile-164` to match any tile showing this device):
 
 ```css
 #tile-164:has(.alarm-armed) { background-color: rgb(255,0,0) !important; }
 #tile-164:has(.alarm-disarmed) { background-color: rgb(0,150,0) !important; }
-#tile-164:has(.alarm-unknown) { background-color: rgb(255,255,0) !important; }
+#tile-164:has(.alarm-unknown) { background-color: rgb(255,255,0) !important; color: #000000 !important; }
 ```
+
+> **Note:** If you customize the RGB colors in the app's **Child Device Configuration**, update the `background-color` values in your Dashboard CSS to match.
