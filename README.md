@@ -70,7 +70,7 @@ flowchart TD
     S1["&nbsp;&nbsp;1. Install HPM&nbsp;&nbsp;<br/>&nbsp;&nbsp;Paste Manifest&nbsp;&nbsp;<br/>&nbsp;&nbsp;App & Driver&nbsp;&nbsp;"] --> S2["&nbsp;&nbsp;2. Add User App&nbsp;&nbsp;<br/>&nbsp;&nbsp;Ring Location&nbsp;&nbsp;<br/>&nbsp;&nbsp;locationMode&nbsp;&nbsp;"]
     S2 --> S3["&nbsp;&nbsp;3. Child & RGB&nbsp;&nbsp;<br/>&nbsp;&nbsp;Device Name&nbsp;&nbsp;<br/>&nbsp;&nbsp;3 Tile Colors&nbsp;&nbsp;"]
     S3 --> S4["&nbsp;&nbsp;4. Switches&nbsp;&nbsp;<br/>&nbsp;&nbsp;Auto-Create 3&nbsp;&nbsp;<br/>&nbsp;&nbsp;1s Momentary&nbsp;&nbsp;"]
-    S4 --> S5["&nbsp;&nbsp;5. Target Dev&nbsp;&nbsp;<br/>&nbsp;&nbsp;Alarm State&nbsp;&nbsp;<br/>&nbsp;&nbsp;setLocationMode&nbsp;&nbsp;"]
+    S4 --> S5["&nbsp;&nbsp;5. Target Dev&nbsp;&nbsp;<br/>&nbsp;&nbsp;Alarm State&nbsp;&nbsp;<br/>&nbsp;&nbsp;Set Mode Cmd&nbsp;&nbsp;"]
     S5 --> S6["&nbsp;&nbsp;6. Echo Skill&nbsp;&nbsp;<br/>&nbsp;&nbsp;Share 3 Sw&nbsp;&nbsp;<br/>&nbsp;&nbsp;with Alexa&nbsp;&nbsp;"]
     S6 --> S7["&nbsp;&nbsp;7. Alexa iOS&nbsp;&nbsp;<br/>&nbsp;&nbsp;3 Routines:&nbsp;&nbsp;<br/>&nbsp;&nbsp;Stay/Away/Off&nbsp;&nbsp;"]
     S7 --> S8["&nbsp;&nbsp;8. Dashboard&nbsp;&nbsp;<br/>&nbsp;&nbsp;displayStatus&nbsp;&nbsp;<br/>&nbsp;&nbsp;+ Custom CSS&nbsp;&nbsp;"]
